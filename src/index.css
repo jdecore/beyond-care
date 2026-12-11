@@ -1,0 +1,45 @@
+/* hallmark: selia-beyond-warm-editorial */
+@import "tailwindcss";
+
+@theme {
+  --color-gutter: #ffffff;
+  --color-tile-light: #faf6f0;
+  --color-tile-dark: #1d1421;
+  --color-plum: #4a1d4e;
+  --color-plum-hover: #38143b;
+  --color-sage: #2f5d50;
+  --color-terracotta: #c2593f;
+  --color-ink: #1e1821;
+  --color-ink-muted: #524857;
+  --color-ink-light: #faf6f0;
+  --color-ink-light-muted: #cbbdd1;
+  --color-line-light: #e2d9cd;
+  --color-line-dark: #35273b;
+  --font-display: 'Helvetica Neue', 'Arial Black', 'Segoe UI', system-ui, sans-serif;
+  --font-sans: 'Helvetica Neue', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-gutter);
+    color: var(--color-ink);
+  }
+
+  button:active {
+    transform: scale(0.98);
+  }
+
+  .font-heavy-native {
+    font-family: var(--font-display);
+    font-weight: 900;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
