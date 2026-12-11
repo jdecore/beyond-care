@@ -444,6 +444,41 @@ export default function App() {
           </div>
         </section>
 
+        {/* QUIÉN ESTÁ DETRÁS (TU TOQUE Y BACKGROUND REAL) */}
+        <section className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+          <div className="bg-tile-lavender px-8 py-14 sm:px-12">
+            <h2 className="font-heavy-native text-4xl text-ink sm:text-5xl">
+              Vengo de la bioquímica y los datos, no de una agencia.
+            </h2>
+            <p className="mt-5 text-xl leading-relaxed text-ink-muted">
+              Estudié Bioquímica y cursé la Maestría en Biología Computacional en Uniandes. En ciencia aprendí a medir
+              cambios reales en rutinas (sueño, energía, hábitos) sin inventar diagnósticos y a validar datos antes de
+              sacar conclusiones. Hoy uso esa misma disciplina para probar ideas de producto, contenido con base real y
+              herramientas con IA.
+            </p>
+          </div>
+
+          <div className="flex flex-col justify-center bg-tile-dark px-8 py-14 text-ink-light sm:px-12">
+            <h3 className="text-3xl font-bold tracking-tight text-ink-light">
+              Lo que puedo sumar al equipo
+            </h3>
+            <div className="mt-6 divide-y divide-line-dark text-base text-ink-light-muted">
+              <div className="py-4">
+                <strong className="text-ink-light">Contenido con ciencia real:</strong> explicar sueño, estrés y
+                hábitos desde la biología en lenguaje normal, sin vender humo.
+              </div>
+              <div className="py-4">
+                <strong className="text-ink-light">Ojo técnico y de datos:</strong> auditar embudos, detectar fallos
+                reales (como el enlace de PageSpeed arriba) y medir qué sí retiene.
+              </div>
+              <div className="py-4">
+                <strong className="text-ink-light">Velocidad para experimentar:</strong> pasar de una idea a una prueba
+                interactiva en 24 horas, como esta página.
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* FOOTER */}
         <footer className="bg-tile-dark px-8 py-10 text-ink-light sm:px-12">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6">
