@@ -223,16 +223,16 @@ export default function App() {
           <span className="text-xl font-black tracking-tight text-plum">Beyond Care</span>
           <nav className="flex items-center gap-7 text-base font-medium text-ink-muted">
             <a href="#paso1" className="hover:text-ink">
-              1. Mercado
+              Inicio
             </a>
             <a href="#paso2" className="hover:text-ink">
-              2. Experimento
+              Nudo
             </a>
             <a href="#paso3" className="hover:text-ink">
-              3. Resultado
+              Desenlace
             </a>
             <a href="#perfil" className="hover:text-ink">
-              4. Quién soy
+              Conclusión
             </a>
           </nav>
         </div>
@@ -254,7 +254,7 @@ export default function App() {
         <section id="paso1" className="grid grid-cols-1 gap-3 lg:grid-cols-2">
           <div className="bg-tile-light px-8 py-14 sm:px-12">
             <h2 className="font-heavy-native text-4xl text-ink sm:text-5xl">
-              1. Elige el mercado y su dolor real.
+              Inicio: la gente sí busca ayuda, pero no todos tienen el mismo dolor.
             </h2>
             <p className="mt-4 text-lg text-ink-muted">
               Cambiar de país actualiza el mensaje creativo y los números reales del embudo en el paso 3:
@@ -324,7 +324,7 @@ export default function App() {
         <section id="paso2" className="grid grid-cols-1 gap-3 lg:grid-cols-2">
           <div className="bg-tile-lavender px-8 py-14 sm:px-12">
             <h2 className="font-heavy-native text-4xl text-ink sm:text-5xl">
-              2. Elige un experimento Kaizen (7 días).
+              Nudo: el embudo se rompe antes de la primera cita.
             </h2>
             <p className="mt-4 text-lg text-ink-muted">
               Haz clic en cualquiera para ver su impacto directo en la calculadora de <strong>{base.name}</strong>{' '}
@@ -374,7 +374,9 @@ export default function App() {
               className="mt-5 w-full border border-line-dark"
             />
             <p className="mt-5 text-lg text-ink-light-muted">
-              Un ajuste técnico de 10 minutos que evita perder personas que llegan recomendadas por ChatGPT o Gemini.
+              Ejemplo técnico público analizado: <strong className="text-ink-light">selia.co</strong> (auditoría propia
+              en PageSpeed Insights, dic 2026; sin afiliación comercial). Arreglar este enlace toma 10 minutos y evita
+              perder personas que llegan desde ChatGPT o Gemini.
             </p>
           </div>
         </section>
@@ -383,7 +385,7 @@ export default function App() {
         <section id="paso3" className="bg-tile-light px-8 py-14 sm:px-12">
           <div className="mx-auto max-w-6xl">
             <h2 className="font-heavy-native text-4xl text-ink sm:text-5xl">
-              3. Resultado en {base.name} aplicando {exp.code}.
+              Desenlace: así cambia {base.name} al aplicar {exp.code}.
             </h2>
             <p className="mt-3 text-xl text-ink-muted">
               Presupuesto semanal de prueba: <strong className="font-mono-tabular text-ink">{fmt(base.defaultSpend)}</strong> ·
@@ -419,12 +421,15 @@ export default function App() {
         <section id="perfil" className="grid grid-cols-1 gap-3 lg:grid-cols-2">
           <div className="bg-tile-lavender px-8 py-14 sm:px-12">
             <h2 className="font-heavy-native text-4xl text-ink sm:text-5xl">
-              4. Vengo de la bioquímica y los datos, no de una agencia.
+              Conclusión: crecer sin quemar presupuesto, desde la ciencia y los datos.
             </h2>
             <p className="mt-5 text-xl leading-relaxed text-ink-muted">
-              Estudié Bioquímica y cursé la Maestría en Biología Computacional en Uniandes. En ciencia aprendí a
-              diseñar experimentos, medir cambios reales sin inventar conclusiones y validar datos. Hoy aplico esa
-              misma disciplina para bajar el costo de adquisición y subir retención con IA.
+              La conclusión es simple: en salud mental no gana quien grita más fuerte en anuncios, sino quien combina{' '}
+              <strong className="font-semibold text-ink">
+                datos verificados, experimentos pequeños cada semana y una marca cercana
+              </strong>
+              . Estudié Bioquímica y cursé la Maestría en Biología Computacional en Uniandes; esa es exactamente la
+              disciplina que quiero sumar al equipo.
             </p>
           </div>
 
