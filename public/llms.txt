@@ -13,4 +13,4 @@
 4. **Conclusión:** Disciplina científica (Bioquímica + Maestría en Biología Computacional, Uniandes) aplicada a Growth, QA e IA.
 
 ## URL
-- https://care-beyond.netlify.app/
+- https://beyond-care.j-enriquezr.workers.dev/

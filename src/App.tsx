@@ -156,7 +156,7 @@ export default function App() {
       [
         '---',
         'title: "Beyond Care | Caso de Estudio: Growth, Datos e IA en Salud Mental"',
-        'url: https://care-beyond.netlify.app/',
+        'url: https://beyond-care.j-enriquezr.workers.dev/',
         'author: "Juan Enriquez Ramos (Bioquímica · Maestría en Biología Computacional, Uniandes)"',
         'format: agent view (live interactive state)',
         '---',

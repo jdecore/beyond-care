@@ -1,0 +1,13 @@
+{
+  "name": "beyond-care",
+  "compatibility_date": "2026-12-08",
+  "workers_dev": true,
+  "preview_urls": true,
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
