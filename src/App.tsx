@@ -95,7 +95,7 @@ export default function App() {
             {agentMarkdown}
           </pre>
         </div>
-        <div className="fixed right-5 bottom-5 z-50 flex rounded-full border border-line-dark bg-tile-dark p-1 shadow-lg">
+        <div className="fixed left-5 bottom-5 z-50 flex rounded-full border border-line-dark bg-tile-dark p-1 shadow-lg">
           <button
             type="button"
             onClick={() => setViewMode('human')}
@@ -456,7 +456,7 @@ export default function App() {
         </footer>
       </main>
 
-      <div className="fixed right-5 bottom-5 z-50 flex rounded-full border border-line-light bg-gutter p-1 shadow-md">
+      <div className="fixed left-5 bottom-5 z-50 flex rounded-full border border-line-light bg-gutter p-1 shadow-md">
         <button
           type="button"
           onClick={() => setViewMode('human')}
