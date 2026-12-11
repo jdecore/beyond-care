@@ -8,7 +8,9 @@ const COUNTRY_DATA: Record<
   {
     name: string;
     pain: string;
-    source: string;
+    stat: string;
+    apaCitation: string;
+    sourceUrl: string;
     angle: string;
     moment: string;
     defaultSpend: number;
@@ -22,7 +24,9 @@ const COUNTRY_DATA: Record<
   colombia: {
     name: 'Colombia',
     pain: 'Ansiedad económica, desgaste urbano y baja confianza en clínicas tradicionales.',
-    source: 'OPS / GMHAN 2026 (>70% brecha de atención en LatAm)',
+    stat: 'La brecha de tratamiento supera el 77.9% en América Latina y el Caribe: más de 3 de cada 4 personas no reciben atención.',
+    apaCitation: 'Organización Panamericana de la Salud [OPS]. (2026). Mental Health.',
+    sourceUrl: 'https://www.paho.org/en/topics/mental-health',
     angle: '“No tienes que tocar fondo para hablar con alguien que sí te entienda. Precios claros desde el inicio.”',
     moment: 'Domingo en la noche o quincena.',
     defaultSpend: 1800000,
@@ -35,7 +39,10 @@ const COUNTRY_DATA: Record<
   mexico: {
     name: 'México',
     pain: 'Burnout laboral crónico (“siempre conectado”) y ansiedad diaria en grandes ciudades.',
-    source: 'AXA / Ipsos Mind Health Report 2026',
+    stat: '3,646,447 registros de trastornos de ansiedad en 2025 (principal causa de atención en el Censo de Salud Mental del IMSS).',
+    apaCitation:
+      'Instituto Mexicano del Seguro Social [IMSS]. (2026, 15 de octubre). Consolida IMSS modelo interdisciplinario de promoción, prevención, detección y atención de la salud mental (Comunicado No. 543/2026).',
+    sourceUrl: 'https://www.imss.gob.mx/prensa/archivo/202610/543',
     angle: '“No es pereza, es agotamiento acumulado. Así funciona tu primera sesión de 50 minutos.”',
     moment: 'Lunes en la mañana y cierre de mes laboral.',
     defaultSpend: 11000,
@@ -47,8 +54,12 @@ const COUNTRY_DATA: Record<
   },
   us_latinos: {
     name: 'Latinos en EE. UU.',
-    pain: 'Estigma familiar (“terapia es para locos”), estrés migratorio y falta de psicólogos bilingües.',
-    source: 'APA / GWU Latino Mental Health 2026',
+    pain: 'Estigma familiar (“terapia es para locos”), barreras de costo y falta de psicólogos bilingües.',
+    stat: 'Solo el 36% de los adultos hispanos con salud mental regular o mala recibió atención en los últimos 3 años (vs. 50% en adultos blancos).',
+    apaCitation:
+      'KFF. (2024, 23 de mayo). Black and Hispanic Adults with Fair or Poor Mental Health Are Less Likely Than White Adults to Say They Received Mental Health Services.',
+    sourceUrl:
+      'https://www.kff.org/mental-health/black-and-hispanic-adults-with-fair-or-poor-mental-health-are-less-likely-than-white-adults-to-say-they-received-mental-health-services-reflecting-cost-concerns-and-other-barriers-to-care/',
     angle: '“Terapia en español, con alguien que entiende tu cultura y sin salir de tu casa.”',
     moment: 'Noches entre semana después de turnos largos.',
     defaultSpend: 900,
@@ -149,7 +160,8 @@ export default function App() {
         '---',
         '',
         `# Hilo de Experimento Activo: ${base.name} + ${exp.code}`,
-        `- Dolor real (${base.source}): ${base.pain}`,
+        `- Dato real: ${base.stat}`,
+        `- Fuente (APA): ${base.apaCitation} ${base.sourceUrl}`,
         `- Experimento seleccionado: ${exp.name} (ICE ${exp.ice})`,
         `- Costo por 1ra sesión asistida: ${fmt(baseCpa)} -> ${fmt(expCpa)}`,
         `- LTV por paciente: ${fmt(baseLtv)} -> ${fmt(expLtv)} (LTV/CAC ${expLtvCac}x · Payback ${expPayback} sesiones)`,
@@ -266,14 +278,24 @@ export default function App() {
             </div>
             <div className="mt-8 space-y-3 border-t border-line-light pt-6 text-base">
               <div>
-                <strong className="text-ink">Dolor dominante:</strong>{' '}
-                <span className="text-ink-muted">{base.pain}</span>
+                <strong className="text-ink">Dato verificado:</strong>{' '}
+                <span className="text-ink-muted">{base.stat}</span>
               </div>
               <div>
                 <strong className="text-ink">Ángulo creativo:</strong>{' '}
                 <span className="font-semibold text-plum">{base.angle}</span>
               </div>
-              <div className="font-mono-tabular text-sm text-ink-muted">Fuente: {base.source}</div>
+              <div className="pt-1 text-sm text-ink-muted">
+                <strong>Referencia (APA):</strong>{' '}
+                <a
+                  href={base.sourceUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-plum underline hover:text-lavender"
+                >
+                  {base.apaCitation} ↗
+                </a>
+              </div>
             </div>
           </div>
 
