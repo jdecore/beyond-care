@@ -1,9 +1,16 @@
 # Beyond Care — Caso de Estudio Independiente
 
-> Prototipo interactivo de Growth, Continuidad e IA en Salud Mental (Colombia/LatAm), diseñado por Juan Enriquez Ramos.
+> Caso de estudio interactivo sobre Growth, Datos e IA en Salud Mental (Colombia, México y Latinos en EE. UU.), por Juan Enriquez Ramos.
 
-## Hilo Conductor (4 Actos Monetizables)
-1. **El Problema:** La terapia online pierde usuarios entre la sesión 1 y la sesión 3 porque el acompañamiento vive encerrado dentro de la app.
-2. **Adquisición Agéntica (CAC = $0):** Evidencia pública de PageSpeed (`2/3` en Navegación Agéntica por enlaces de servicio sin texto accesible).
-3. **El Producto (Widget Android + WhatsApp Flow):** Check-in de 1 toque en el canal que el usuario ya usa + detección ligera de cambios de rutina (sin diagnóstico clínico) que dispara un recordatorio oportuno para reagendar.
-4. **Impacto Económico (LTV):** Calculadora interactiva de ingreso mensual y anual recuperado al retener +1 sesión.
+## Estructura Narrativa (Inicio → Nudo → Desenlace → Conclusión)
+1. **Inicio (Mercado y datos verificados):** Colombia (`COP`, OPS >77.9% brecha), México (`MXN`, IMSS 3.64M registros de ansiedad) y Latinos en EE. UU. (`USD`, KFF 36% acceso).
+2. **Nudo (Experimentos Kaizen de 7 días con ICE):**
+   - `EXP-01`: Corregir enlaces sin texto legible para agentes de IA (evidencia pública PageSpeed 2/3 en `selia.co`, sin afiliación comercial).
+   - `EXP-02`: Serie de 5 videos cortos "Qué pasa en tu primera sesión" (Show rate).
+   - `EXP-03`: Check-in de 1 toque por WhatsApp entre sesión 1 y 2 (Retención/LTV).
+   - `EXP-04`: Landing localizada por país, dolor y moneda.
+3. **Desenlace:** Simulador comparativo Antes vs. Con Experimento en moneda local (`COP`, `MXN`, `USD`).
+4. **Conclusión:** Disciplina científica (Bioquímica + Maestría en Biología Computacional, Uniandes) aplicada a Growth, QA e IA.
+
+## URL
+- https://care-beyond.netlify.app/
