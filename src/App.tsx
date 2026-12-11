@@ -138,79 +138,76 @@ export default function App() {
       </header>
 
       <main className="space-y-3 px-3 pb-3">
-        {/* ACTO 1: HERO PITCH EN MORADO PROFUNDO SELIA */}
+        {/* ACTO 1: HERO */}
         <section className="bg-tile-dark px-6 py-24 text-center sm:py-32">
           <h1 className="font-heavy-native mx-auto max-w-4xl text-5xl text-ink-light sm:text-7xl">
-            Marketing de salud mental que no parece publicidad.
+            Acercar la terapia a la gente sin empujar otra app.
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-xl text-ink-light-muted sm:text-2xl">
-            Growth, creatividad, marca, data e IA aplicados a adquirir sin pauta y retener sesiones de forma rentable.
+            Tres ideas simples que probé sobre enlaces rotos para IA, marca cercana y seguimiento entre sesiones.
           </p>
         </section>
 
-        {/* ACTO 2: ADQUISICIÓN AGÉNTICA (CAC = $0) */}
+        {/* ACTO 2: HALLAZGO REAL */}
         <section id="hallazgo" className="grid grid-cols-1 gap-3 lg:grid-cols-2">
           <div className="flex flex-col justify-center bg-tile-light px-8 py-14 sm:px-12">
             <h2 className="font-heavy-native text-4xl text-ink sm:text-5xl">
-              Ganar el descubrimiento no basta si el agente no puede agendar.
+              Si alguien busca ayuda en ChatGPT, el enlace tiene que funcionar.
             </h2>
             <p className="mt-6 text-xl leading-relaxed text-ink-muted">
-              Muchas plataformas de salud mental ya tienen{' '}
-              <span className="font-mono-tabular font-semibold text-ink">/llms.txt</span> para que ChatGPT las
-              recomiende. Pero en auditorías reales de PageSpeed aparecen enlaces de servicios pagos sin texto
-              accesible: <strong className="font-semibold text-ink">el agente recomienda, pero el embudo se corta.</strong>
+              Hoy muchas personas le preguntan a ChatGPT o Gemini dónde encontrar psicólogo. Al revisar páginas de
+              salud mental con PageSpeed, aparecen enlaces de servicios pagos sin texto legible para esos asistentes:{' '}
+              <strong className="font-semibold text-ink">la IA recomienda el sitio, pero no puede llevar al usuario a agendar.</strong>
             </p>
           </div>
 
           <div className="flex flex-col justify-center bg-tile-dark px-8 py-14 text-ink-light sm:px-12">
             <h3 className="text-2xl font-bold text-ink-light">
-              PageSpeed Navegación Agéntica (2/3): enlace pago sin texto accesible
+              Ejemplo real en PageSpeed (2/3): enlace sin texto legible
             </h3>
             <img
               src="/pagespeed-selia.webp"
-              alt="Captura pública de PageSpeed Insights mostrando Navegación Agéntica 2/3 por enlace sin texto discernible"
+              alt="Captura pública de PageSpeed Insights mostrando enlace sin texto legible"
               width="960"
               height="620"
               className="mt-5 w-full border border-line-dark"
             />
             <p className="mt-5 text-lg text-ink-light-muted">
-              Corregir accesibilidad semántica + exponer acciones directas convierte tráfico orgánico de agentes en
-              reservas reales.
+              Es un ajuste técnico de 10 minutos que evita perder personas que ya tomaron la decisión de pedir ayuda.
             </p>
           </div>
         </section>
 
-        {/* CREATIVIDAD, MARCA Y CONTENIDO */}
+        {/* MARCA Y CONTENIDO */}
         <section id="marca" className="grid grid-cols-1 gap-3 lg:grid-cols-2">
           <div className="bg-tile-lavender px-8 py-14 sm:px-12">
             <h2 className="font-heavy-native text-4xl text-ink sm:text-5xl">
-              Marca con identidad colombiana, cero clínica fría.
+              Hablar de salud mental sin sonar a consultorio.
             </h2>
             <p className="mt-5 text-xl leading-relaxed text-ink-muted">
-              Para romper el estigma en LatAm sin sonar a clínica tradicional: un{' '}
-              <strong className="font-semibold text-ink">personaje de marca propio (el chigüiro tranquilo)</strong> que
-              acompaña contenido orgánico, micro-hábitos y campañas virales — nunca como psicólogo artificial, sino
-              como puente emocional hacia especialistas reales.
+              Mucha gente evita pedir ayuda porque siente que ir al psicólogo es algo lejano o frío. Un{' '}
+              <strong className="font-semibold text-ink">personaje cercano y colombiano (como un chigüiro tranquilo)</strong>{' '}
+              puede acompañar videos cortos, consejos de sueño y recordatorios — nunca para reemplazar a un psicólogo,
+              sino para hacer más amable el primer paso.
             </p>
           </div>
 
           <div className="bg-tile-light px-8 py-14 sm:px-12">
             <h3 className="text-3xl font-bold tracking-tight text-ink">
-              3 experimentos de contenido medibles
+              Tres pruebas simples para redes y retención
             </h3>
             <div className="mt-6 divide-y divide-line-light text-base">
               <div className="py-4">
-                <strong className="text-ink">1. AEO + Captura en ChatGPT/Gemini:</strong> corregir enlaces de
-                servicios pagos y medir sesiones agendadas con origen agéntico (meta: CAC = $0).
+                <strong className="text-ink">1. Arreglar enlaces para buscadores e IA:</strong> corregir los links de
+                cada servicio y medir cuántas citas llegan desde recomendaciones orgánicas.
               </div>
               <div className="py-4">
-                <strong className="text-ink">2. Contenido orgánico anti-estigma:</strong> cápsulas cortas de ciencia
-                del estrés y sueño traducidas a lenguaje cotidiano (meta: tasa de compartidos y tráfico a tests
-                gratuitos).
+                <strong className="text-ink">2. Videos cortos de ciencia cotidiana:</strong> explicar en 45 segundos
+                cómo el sueño o el estrés cambian el ánimo, en lenguaje normal y sin tecnicismos.
               </div>
               <div className="py-4">
-                <strong className="text-ink">3. Retención entre sesiones:</strong> check-in de 1 toque por WhatsApp o
-                widget que reactiva usuarios antes del abandono en sesión 2–3 (meta: +1 sesión promedio en LTV).
+                <strong className="text-ink">3. Preguntar cómo va la semana por WhatsApp:</strong> un mensaje corto de
+                1 toque entre sesiones para que el paciente no abandone el proceso a la segunda cita.
               </div>
             </div>
           </div>
@@ -338,7 +335,7 @@ export default function App() {
                   onClick={() => setSavedCheckin(true)}
                   className="w-full rounded-full bg-lavender px-5 py-2.5 text-base font-semibold text-gutter hover:bg-lavender-hover"
                 >
-                  {savedCheckin ? 'Check-in enviado al motor de continuidad' : 'Guardar en 1 toque'}
+                  {savedCheckin ? 'Listo, guardado' : 'Guardar en 1 toque'}
                 </button>
               </div>
             </div>
@@ -347,45 +344,41 @@ export default function App() {
           <div className="flex flex-col justify-between bg-sage px-8 py-14 text-ink-light sm:px-12">
             <div>
               <h2 className="text-3xl font-bold tracking-tight text-ink-light sm:text-4xl">
-                {routineShift ? 'Señal de cambio de rutina detectada.' : 'Rutina dentro de línea base.'}
+                {routineShift ? 'Esta semana cambió tu rutina.' : 'Tu semana va estable.'}
               </h2>
               <p className="mt-4 text-lg text-ink-light/90">
-                Línea base: <strong className="font-mono-tabular">{baselineSleep} h</strong> · Hoy:{' '}
+                Normalmente duermes <strong className="font-mono-tabular">{baselineSleep} h</strong> · Hoy registraste{' '}
                 <strong className="font-mono-tabular">{sleepHours} h</strong> ({sleepDelta > 0 ? '+' : ''}
                 {sleepDelta} h) · Ánimo: <strong>{mood}</strong> · Energía: <strong>{energy}</strong>.
               </p>
 
               <div className="mt-8 border-l-4 border-ink-light bg-gutter/10 p-5">
-                <div className="font-mono-tabular text-sm font-semibold text-ink-light">
-                  ACCIÓN AUTOMÁTICA PROPUESTA
-                </div>
-                <p className="mt-2 text-lg text-ink-light">
+                <p className="text-lg text-ink-light">
                   {routineShift
-                    ? 'Enviar recordatorio empático por el mismo canal con 1 botón para adelantar o reagendar sesión con su psicólogo real (nunca diagnosticar).'
-                    : 'Mantener acompañamiento silencioso sin molestar al usuario; reforzar hábito positivo.'}
+                    ? 'Sin diagnosticar nada: cuando el sueño y la energía bajan varios días seguidos, enviar un mensaje simple por el mismo canal para adelantar o agendar cita con su psicólogo evita que la persona abandone el proceso.'
+                    : 'Todo va dentro de lo normal. No hace falta interrumpir ni mandar notificaciones innecesarias.'}
                 </p>
               </div>
             </div>
 
             <div className="mt-8 border-t border-ink-light/25 pt-6">
               <p className="text-base text-ink-light/90">
-                <strong>Hilo con el negocio:</strong> si esta intervención oportuna logra que solo un{' '}
-                <strong className="font-mono-tabular">{retentionLiftPct}%</strong> de los usuarios activos retenga +1
-                sesión, mira el impacto directo abajo ↓
+                Si este recordatorio logra que apenas un{' '}
+                <strong className="font-mono-tabular">{retentionLiftPct}%</strong> de las personas tome una sesión más
+                al mes, este es el impacto abajo ↓
               </p>
             </div>
           </div>
         </section>
 
-        {/* ACTO 4: CALCULADORA DE IMPACTO EN LTV */}
+        {/* ACTO 4: CALCULADORA DE IMPACTO */}
         <section id="ltv" className="bg-tile-light px-8 py-14 sm:px-12">
           <div className="mx-auto max-w-6xl">
             <h2 className="font-heavy-native text-4xl text-ink sm:text-5xl">
-              El impacto económico de retener +1 sesión.
+              Qué pasa si se retiene una sesión más.
             </h2>
             <p className="mt-3 text-xl text-ink-muted">
-              Ajusta los supuestos hipotéticos para estimar el ingreso mensual recuperado al reducir churn entre
-              sesiones.
+              Cambia los números para ver una estimación simple del ingreso mensual que se deja de perder.
             </p>
 
             <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
