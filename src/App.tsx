@@ -149,8 +149,7 @@ export default function App() {
         {/* ACTO 2: ADQUISICIÓN AGÉNTICA (CAC = $0) */}
         <section id="hallazgo" className="grid grid-cols-1 gap-3 lg:grid-cols-2">
           <div className="flex flex-col justify-center bg-tile-light px-8 py-14 sm:px-12">
-            <div className="font-mono-tabular text-sm font-bold text-terracotta">PASO 01 · ADQUISICIÓN (CAC = $0)</div>
-            <h2 className="font-heavy-native mt-3 text-4xl text-ink sm:text-5xl">
+            <h2 className="font-heavy-native text-4xl text-ink sm:text-5xl">
               Ganar el descubrimiento no basta si el agente no puede agendar.
             </h2>
             <p className="mt-6 text-xl leading-relaxed text-ink-muted">
@@ -162,11 +161,8 @@ export default function App() {
           </div>
 
           <div className="flex flex-col justify-center bg-tile-dark px-8 py-14 text-ink-light sm:px-12">
-            <div className="font-mono-tabular text-sm font-semibold text-terracotta">
-              EVIDENCIA PÚBLICA · PAGESPEED NAVEGACIÓN AGÉNTICA (2/3)
-            </div>
-            <h3 className="mt-2 text-2xl font-bold text-ink-light">
-              Enlace de servicio pago sin texto discernible
+            <h3 className="text-2xl font-bold text-ink-light">
+              PageSpeed Navegación Agéntica (2/3): enlace pago sin texto accesible
             </h3>
             <img
               src="/pagespeed-selia.webp"
@@ -185,8 +181,7 @@ export default function App() {
         {/* ACTO 3: PRODUCTO REAL (WIDGET ANDROID / WHATSAPP FLOW + SEÑAL DE RUTINA) */}
         <section id="continuidad" className="grid grid-cols-1 gap-3 lg:grid-cols-2">
           <div className="bg-tile-light px-8 py-14 sm:px-12">
-            <div className="font-mono-tabular text-sm font-bold text-sage">PASO 02 · RETENCIÓN ENTRE SESIONES</div>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+            <h2 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
               Check-in de 1 toque donde el usuario ya está.
             </h2>
             <p className="mt-3 text-lg text-ink-muted">
@@ -222,8 +217,8 @@ export default function App() {
             <div
               className={`mt-6 border p-6 ${
                 channel === 'widget'
-                  ? 'rounded-3xl border-line-light bg-gutter shadow-sm'
-                  : 'rounded-2xl border-sage/30 bg-[#ece5dd]'
+                  ? 'border-line-light bg-gutter'
+                  : 'border-sage/30 bg-whatsapp'
               }`}
             >
               <div className="flex items-center justify-between border-b border-line-light pb-3">
@@ -313,10 +308,7 @@ export default function App() {
 
           <div className="flex flex-col justify-between bg-sage px-8 py-14 text-ink-light sm:px-12">
             <div>
-              <div className="font-mono-tabular text-sm font-semibold text-ink-light/80">
-                MOTOR DE CONTINUIDAD · SIN DIAGNÓSTICO CLÍNICO
-              </div>
-              <h2 className="mt-3 text-3xl font-bold tracking-tight text-ink-light sm:text-4xl">
+              <h2 className="text-3xl font-bold tracking-tight text-ink-light sm:text-4xl">
                 {routineShift ? 'Señal de cambio de rutina detectada.' : 'Rutina dentro de línea base.'}
               </h2>
               <p className="mt-4 text-lg text-ink-light/90">
@@ -350,8 +342,7 @@ export default function App() {
         {/* ACTO 4: CALCULADORA DE IMPACTO EN LTV */}
         <section id="ltv" className="bg-tile-light px-8 py-14 sm:px-12">
           <div className="mx-auto max-w-6xl">
-            <div className="font-mono-tabular text-sm font-bold text-terracotta">PASO 03 · MONETIZACIÓN (LTV)</div>
-            <h2 className="font-heavy-native mt-2 text-4xl text-ink sm:text-5xl">
+            <h2 className="font-heavy-native text-4xl text-ink sm:text-5xl">
               El impacto económico de retener +1 sesión.
             </h2>
             <p className="mt-3 text-xl text-ink-muted">
