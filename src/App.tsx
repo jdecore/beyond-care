@@ -2,12 +2,14 @@ import { useMemo, useState } from 'react';
 
 type Mood = 'Bien' | 'Tranquilo' | 'Difícil' | 'Agotado';
 type Energy = 'Baja' | 'Media' | 'Alta';
+type Channel = 'widget' | 'whatsapp';
 
 export default function App() {
   const [viewMode, setViewMode] = useState<'human' | 'agent'>('human');
   const [copiedAgent, setCopiedAgent] = useState(false);
 
-  // Acto 3: Widget de 1 toque + Detector de cambio de rutina
+  // Acto 3: Canal real (Widget Android vs WhatsApp Flow) + Check-in
+  const [channel, setChannel] = useState<Channel>('widget');
   const [mood, setMood] = useState<Mood>('Difícil');
   const [energy, setEnergy] = useState<Energy>('Baja');
   const [sleepHours, setSleepHours] = useState<number>(5.2);
@@ -30,29 +32,29 @@ export default function App() {
     () =>
       [
         '---',
-        'title: "Selia Beyond | Hipótesis de Growth, Continuidad e IA"',
+        'title: "Beyond Care | Caso de Estudio: Growth, Continuidad e IA en Salud Mental"',
         'author: "Juan Enriquez Ramos (Bioquímica · Biología Computacional · Datos & IA)"',
-        'format: agent view (live interactive prototype state)',
+        'format: agent view (live interactive pitch state)',
         '---',
         '',
-        '# Selia Beyond — La terapia no termina cuando se cierra la videollamada.',
+        '# Beyond Care — La terapia no termina al cerrar la videollamada.',
         '',
-        '## Acto 1: Hallazgo real en selia.co (Adquisición con CAC = $0)',
-        '- PageSpeed Navegación Agéntica: 2/3.',
-        '- Defecto detectado: `<a href="/services/terapia-de-pareja">` sin texto discernible (`aria-label`).',
-        '- Impacto: Frena que agentes de IA completen la recomendación y reserva de un servicio pago.',
+        '## 1. Adquisición Agéntica (CAC = $0)',
+        '- Evidencia pública de PageSpeed Navegación Agéntica: 2/3 por enlace de servicio sin texto discernible.',
+        '- Corregir el árbol de accesibilidad y exponer acciones claras convierte recomendaciones de IA en reservas.',
         '',
-        '## Acto 2–3: Continuidad fuera de la app (Estado en vivo)',
-        `- Check-in actual: Ánimo=${mood} | Energía=${energy} | Sueño=${sleepHours}h (Línea base: ${baselineSleep}h, Delta: ${sleepDelta}h)`,
-        `- Señal de rutina: ${routineShift ? 'CAMBIO DETECTADO — Invitar a agendar sesión o recurso breve (sin diagnóstico clínico)' : 'ESTABLE — Mantener hábito'}`,
+        '## 2. Producto: Continuidad fuera de la app (Estado en vivo)',
+        `- Canal simulado: ${channel === 'widget' ? 'Widget Android' : 'WhatsApp Flow'}`,
+        `- Check-in actual: Ánimo=${mood} | Energía=${energy} | Sueño=${sleepHours}h (Base: ${baselineSleep}h, Delta: ${sleepDelta}h)`,
+        `- Señal de rutina: ${routineShift ? 'CAMBIO DETECTADO — Disparar invitación a reagendar (sin diagnóstico clínico)' : 'ESTABLE'}`,
         '',
-        '## Acto 4: Proyección de Ingreso Incremental (LTV)',
+        '## 3. Impacto Económico (LTV)',
         `- Usuarios activos/mes: ${activeUsers.toLocaleString('es-CO')}`,
-        `- Retención +1 sesión: ${retentionLiftPct}% (${extraSessionsMonth.toLocaleString('es-CO')} sesiones extra/mes)`,
-        `- Ticket promedio: $${sessionPriceUsd} USD`,
+        `- Retención +1 sesión: ${retentionLiftPct}% (+${extraSessionsMonth.toLocaleString('es-CO')} sesiones/mes)`,
         `- Ingreso mensual recuperado: $${monthlyRevenueUsd.toLocaleString('es-CO')} USD ($${annualRevenueUsd.toLocaleString('es-CO')} USD/año)`,
       ].join('\n'),
     [
+      channel,
       mood,
       energy,
       sleepHours,
@@ -61,7 +63,6 @@ export default function App() {
       activeUsers,
       retentionLiftPct,
       extraSessionsMonth,
-      sessionPriceUsd,
       monthlyRevenueUsd,
       annualRevenueUsd,
     ]
@@ -73,7 +74,7 @@ export default function App() {
         <div className="mx-auto max-w-4xl">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line-dark pb-6">
             <div>
-              <h1 className="text-2xl font-bold text-ink-light">Selia Beyond — Agent View</h1>
+              <h1 className="text-2xl font-bold text-ink-light">Beyond Care — Agent View</h1>
               <p className="mt-1 text-base text-ink-light-muted">
                 Vista estructurada en Markdown en tiempo real para agentes de IA.
               </p>
@@ -118,174 +119,229 @@ export default function App() {
     <div className="min-h-screen bg-gutter text-ink">
       <header className="sticky top-0 z-10 bg-gutter/95 backdrop-blur-sm">
         <div className="mx-auto flex max-w-[1440px] items-center justify-between px-6 py-4">
-          <span className="text-xl font-black tracking-tight text-plum">Selia Beyond</span>
+          <span className="text-xl font-black tracking-tight text-plum">Beyond Care</span>
           <nav className="flex items-center gap-7 text-base font-medium text-ink-muted">
             <a href="#hallazgo" className="hover:text-ink">
-              Hallazgo
+              1. Adquisición
             </a>
             <a href="#continuidad" className="hover:text-ink">
-              Continuidad
+              2. Producto
             </a>
             <a href="#ltv" className="hover:text-ink">
-              Impacto LTV
+              3. Impacto LTV
             </a>
           </nav>
         </div>
       </header>
 
       <main className="space-y-3 px-3 pb-3">
-        {/* ACTO 1: HERO EN BLOQUE CIRUELA PROFUNDO */}
+        {/* ACTO 1: HERO PITCH */}
         <section className="bg-plum px-6 py-24 text-center sm:py-32">
           <h1 className="font-heavy-native mx-auto max-w-4xl text-5xl text-ink-light sm:text-7xl">
             La terapia no termina al cerrar la videollamada.
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-xl text-ink-light/90 sm:text-2xl">
-            Una hipótesis de Growth, datos y continuidad para llevar a Selia a los canales donde las personas ya viven.
+            Caso de estudio de Growth, continuidad e IA: cómo adquirir usuarios sin pauta y retener sesiones fuera de
+            la app.
           </p>
         </section>
 
-        {/* ACTO 2: HALLAZGO REAL EN SELIA.CO (ADQUISICIÓN SIN PAUTA) */}
+        {/* ACTO 2: ADQUISICIÓN AGÉNTICA (CAC = $0) */}
         <section id="hallazgo" className="grid grid-cols-1 gap-3 lg:grid-cols-2">
-          <div className="bg-tile-light px-8 py-14 sm:px-12">
-            <h2 className="font-heavy-native text-4xl text-ink sm:text-5xl">
-              Selia ya ganó el descubrimiento. Falta la ejecución.
+          <div className="flex flex-col justify-center bg-tile-light px-8 py-14 sm:px-12">
+            <div className="font-mono-tabular text-sm font-bold text-terracotta">PASO 01 · ADQUISICIÓN (CAC = $0)</div>
+            <h2 className="font-heavy-native mt-3 text-4xl text-ink sm:text-5xl">
+              Ganar el descubrimiento no basta si el agente no puede agendar.
             </h2>
             <p className="mt-6 text-xl leading-relaxed text-ink-muted">
-              <strong className="font-semibold text-ink">selia.co</strong> ya cuenta con un archivo{' '}
-              <span className="font-mono-tabular font-semibold text-ink">/llms.txt</span> de 14 KB y a{' '}
-              <strong className="font-semibold text-ink">Lía</strong> para especialistas. Sin embargo, al auditar la
-              web en PageSpeed Insights aparece un freno directo en el embudo de conversión:
+              Muchas plataformas de salud mental ya tienen{' '}
+              <span className="font-mono-tabular font-semibold text-ink">/llms.txt</span> para que ChatGPT las
+              recomiende. Pero en auditorías reales de PageSpeed aparecen enlaces de servicios pagos sin texto
+              accesible: <strong className="font-semibold text-ink">el agente recomienda, pero el embudo se corta.</strong>
             </p>
           </div>
 
           <div className="flex flex-col justify-center bg-tile-dark px-8 py-14 text-ink-light sm:px-12">
-            <div className="font-mono-tabular text-base font-semibold text-terracotta">
-              AUDITORÍA REAL · PAGESPEED NAVEGACIÓN AGÉNTICA (2/3)
+            <div className="font-mono-tabular text-sm font-semibold text-terracotta">
+              EVIDENCIA PÚBLICA · PAGESPEED NAVEGACIÓN AGÉNTICA (2/3)
             </div>
-            <h3 className="mt-3 text-3xl font-bold text-ink-light">
-              Enlace pago sin texto accesible para agentes
+            <h3 className="mt-2 text-2xl font-bold text-ink-light">
+              Enlace de servicio pago sin texto discernible
             </h3>
             <img
               src="/pagespeed-selia.webp"
-              alt="Captura real de PageSpeed Insights mostrando Navegación Agéntica 2/3 en selia.co por enlace terapia-de-pareja sin texto discernible"
+              alt="Captura pública de PageSpeed Insights mostrando Navegación Agéntica 2/3 por enlace sin texto discernible"
               width="960"
               height="620"
               className="mt-5 w-full border border-line-dark"
             />
             <p className="mt-5 text-lg text-ink-light-muted">
-              Corregir el árbol de accesibilidad y exponer acciones claras para agentes permite capturar demanda directa
-              de ChatGPT y Gemini con <strong className="text-ink-light">CAC = $0</strong>.
+              Corregir accesibilidad semántica + exponer acciones directas convierte tráfico orgánico de agentes en
+              reservas reales.
             </p>
           </div>
         </section>
 
-        {/* ACTO 3: WIDGET DE 1 TOQUE + DETECTOR DE CAMBIO DE RUTINA */}
+        {/* ACTO 3: PRODUCTO REAL (WIDGET ANDROID / WHATSAPP FLOW + SEÑAL DE RUTINA) */}
         <section id="continuidad" className="grid grid-cols-1 gap-3 lg:grid-cols-2">
           <div className="bg-tile-light px-8 py-14 sm:px-12">
-            <h2 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-              Check-in de 1 toque fuera de la app.
+            <div className="font-mono-tabular text-sm font-bold text-sage">PASO 02 · RETENCIÓN ENTRE SESIONES</div>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+              Check-in de 1 toque donde el usuario ya está.
             </h2>
             <p className="mt-3 text-lg text-ink-muted">
-              Sin obligar al usuario a abrir la aplicación: funciona igual en widget Android, WhatsApp Flows o web.
+              Cambia el canal para ver cómo el mismo flujo vive sin obligar a abrir una app:
             </p>
 
-            <div className="mt-8 space-y-6">
-              <div>
-                <span className="block text-base font-semibold text-ink">¿Cómo vas hoy?</span>
-                <div className="mt-3 flex flex-wrap gap-2.5">
-                  {(['Bien', 'Tranquilo', 'Difícil', 'Agotado'] as Mood[]).map((m) => (
-                    <button
-                      key={m}
-                      type="button"
-                      onClick={() => {
-                        setMood(m);
-                        setSavedCheckin(false);
-                      }}
-                      className={`rounded-full px-5 py-2 text-base font-semibold transition-colors ${
-                        mood === m
-                          ? 'bg-plum text-gutter'
-                          : 'border border-line-light bg-gutter text-ink hover:border-ink'
-                      }`}
-                    >
-                      {m}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <span className="block text-base font-semibold text-ink">Nivel de energía</span>
-                <div className="mt-3 flex flex-wrap gap-2.5">
-                  {(['Baja', 'Media', 'Alta'] as Energy[]).map((e) => (
-                    <button
-                      key={e}
-                      type="button"
-                      onClick={() => {
-                        setEnergy(e);
-                        setSavedCheckin(false);
-                      }}
-                      className={`rounded-full px-5 py-2 text-base font-semibold transition-colors ${
-                        energy === e
-                          ? 'bg-sage text-gutter'
-                          : 'border border-line-light bg-gutter text-ink hover:border-ink'
-                      }`}
-                    >
-                      {e}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <label htmlFor="sleep-input" className="block text-base font-semibold text-ink">
-                  Horas de sueño registradas (Health Connect):{' '}
-                  <span className="font-mono-tabular text-plum">{sleepHours} h</span>
-                </label>
-                <input
-                  id="sleep-input"
-                  type="range"
-                  min="3.5"
-                  max="9.5"
-                  step="0.1"
-                  value={sleepHours}
-                  onChange={(e) => {
-                    setSleepHours(Number(e.target.value));
-                    setSavedCheckin(false);
-                  }}
-                  className="mt-3 w-full accent-plum"
-                />
-              </div>
-
+            <div className="mt-5 flex gap-2.5">
               <button
                 type="button"
-                onClick={() => setSavedCheckin(true)}
-                className="rounded-full bg-plum px-6 py-3 text-base font-semibold text-gutter hover:bg-plum-hover"
+                onClick={() => setChannel('widget')}
+                className={`rounded-full px-5 py-2 text-sm font-semibold ${
+                  channel === 'widget'
+                    ? 'bg-ink text-gutter'
+                    : 'border border-line-light bg-gutter text-ink hover:border-ink'
+                }`}
               >
-                {savedCheckin ? 'Check-in registrado' : 'Registrar momento'}
+                Widget Android
               </button>
+              <button
+                type="button"
+                onClick={() => setChannel('whatsapp')}
+                className={`rounded-full px-5 py-2 text-sm font-semibold ${
+                  channel === 'whatsapp'
+                    ? 'bg-sage text-gutter'
+                    : 'border border-line-light bg-gutter text-ink hover:border-ink'
+                }`}
+              >
+                WhatsApp Flow
+              </button>
+            </div>
+
+            {/* SIMULADOR VISUAL DEL CANAL (WIDGET O WHATSAPP) */}
+            <div
+              className={`mt-6 border p-6 ${
+                channel === 'widget'
+                  ? 'rounded-3xl border-line-light bg-gutter shadow-sm'
+                  : 'rounded-2xl border-sage/30 bg-[#ece5dd]'
+              }`}
+            >
+              <div className="flex items-center justify-between border-b border-line-light pb-3">
+                <span className="font-semibold text-ink">
+                  {channel === 'widget' ? 'Tu espacio · Widget 4×2' : 'WhatsApp · Recordatorio de bienestar'}
+                </span>
+                <span className="font-mono-tabular text-sm text-ink-muted">08:15</span>
+              </div>
+
+              <div className="mt-5 space-y-5">
+                <div>
+                  <span className="block text-base font-semibold text-ink">¿Cómo arrancas hoy?</span>
+                  <div className="mt-2.5 flex flex-wrap gap-2">
+                    {(['Bien', 'Tranquilo', 'Difícil', 'Agotado'] as Mood[]).map((m) => (
+                      <button
+                        key={m}
+                        type="button"
+                        onClick={() => {
+                          setMood(m);
+                          setSavedCheckin(false);
+                        }}
+                        className={`rounded-full px-4 py-1.5 text-sm font-semibold transition-colors ${
+                          mood === m
+                            ? 'bg-plum text-gutter'
+                            : 'border border-line-light bg-tile-light text-ink hover:border-ink'
+                        }`}
+                      >
+                        {m}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <span className="block text-base font-semibold text-ink">Energía</span>
+                  <div className="mt-2.5 flex flex-wrap gap-2">
+                    {(['Baja', 'Media', 'Alta'] as Energy[]).map((e) => (
+                      <button
+                        key={e}
+                        type="button"
+                        onClick={() => {
+                          setEnergy(e);
+                          setSavedCheckin(false);
+                        }}
+                        className={`rounded-full px-4 py-1.5 text-sm font-semibold transition-colors ${
+                          energy === e
+                            ? 'bg-sage text-gutter'
+                            : 'border border-line-light bg-tile-light text-ink hover:border-ink'
+                        }`}
+                      >
+                        {e}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="sleep-input" className="block text-base font-semibold text-ink">
+                    Sueño registrado (Health Connect):{' '}
+                    <span className="font-mono-tabular text-plum">{sleepHours} h</span>
+                  </label>
+                  <input
+                    id="sleep-input"
+                    type="range"
+                    min="3.5"
+                    max="9.5"
+                    step="0.1"
+                    value={sleepHours}
+                    onChange={(e) => {
+                      setSleepHours(Number(e.target.value));
+                      setSavedCheckin(false);
+                    }}
+                    className="mt-2 w-full accent-plum"
+                  />
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setSavedCheckin(true)}
+                  className="w-full rounded-full bg-plum px-5 py-2.5 text-base font-semibold text-gutter hover:bg-plum-hover"
+                >
+                  {savedCheckin ? 'Check-in enviado al motor de continuidad' : 'Guardar en 1 toque'}
+                </button>
+              </div>
             </div>
           </div>
 
           <div className="flex flex-col justify-between bg-sage px-8 py-14 text-ink-light sm:px-12">
             <div>
-              <div className="font-mono-tabular text-base font-semibold text-ink-light/80">
-                DIGITAL PHENOTYPING · SIN DIAGNÓSTICO CLÍNICO
+              <div className="font-mono-tabular text-sm font-semibold text-ink-light/80">
+                MOTOR DE CONTINUIDAD · SIN DIAGNÓSTICO CLÍNICO
               </div>
               <h2 className="mt-3 text-3xl font-bold tracking-tight text-ink-light sm:text-4xl">
-                {routineShift ? 'Cambio de rutina detectado.' : 'Rutina dentro de tu línea base.'}
+                {routineShift ? 'Señal de cambio de rutina detectada.' : 'Rutina dentro de línea base.'}
               </h2>
               <p className="mt-4 text-lg text-ink-light/90">
-                Línea base habitual: <strong className="font-mono-tabular">{baselineSleep} h</strong> de sueño · Hoy:{' '}
+                Línea base: <strong className="font-mono-tabular">{baselineSleep} h</strong> · Hoy:{' '}
                 <strong className="font-mono-tabular">{sleepHours} h</strong> ({sleepDelta > 0 ? '+' : ''}
                 {sleepDelta} h) · Ánimo: <strong>{mood}</strong> · Energía: <strong>{energy}</strong>.
               </p>
+
+              <div className="mt-8 border-l-4 border-ink-light bg-gutter/10 p-5">
+                <div className="font-mono-tabular text-sm font-semibold text-ink-light">
+                  ACCIÓN AUTOMÁTICA PROPUESTA
+                </div>
+                <p className="mt-2 text-lg text-ink-light">
+                  {routineShift
+                    ? 'Enviar recordatorio empático por el mismo canal con 1 botón para adelantar o reagendar sesión con su psicólogo real (nunca diagnosticar).'
+                    : 'Mantener acompañamiento silencioso sin molestar al usuario; reforzar hábito positivo.'}
+                </p>
+              </div>
             </div>
 
             <div className="mt-8 border-t border-ink-light/25 pt-6">
-              <p className="text-lg text-ink-light">
-                {routineShift
-                  ? 'Un modelo ligero local detecta desviación respecto a la rutina habitual (no diagnostica) y ofrece una acción oportuna: reagendar con su especialista real de Selia o una pausa guiada de 2 minutos.'
-                  : 'Sin señales de desgaste acumulado. El sistema mantiene un acompañamiento discreto para sostener el hábito entre consultas.'}
+              <p className="text-base text-ink-light/90">
+                <strong>Hilo con el negocio:</strong> si esta intervención oportuna logra que solo un{' '}
+                <strong className="font-mono-tabular">{retentionLiftPct}%</strong> de los usuarios activos retenga +1
+                sesión, mira el impacto directo abajo ↓
               </p>
             </div>
           </div>
@@ -294,11 +350,13 @@ export default function App() {
         {/* ACTO 4: CALCULADORA DE IMPACTO EN LTV */}
         <section id="ltv" className="bg-tile-light px-8 py-14 sm:px-12">
           <div className="mx-auto max-w-6xl">
-            <h2 className="font-heavy-native text-4xl text-ink sm:text-5xl">
+            <div className="font-mono-tabular text-sm font-bold text-terracotta">PASO 03 · MONETIZACIÓN (LTV)</div>
+            <h2 className="font-heavy-native mt-2 text-4xl text-ink sm:text-5xl">
               El impacto económico de retener +1 sesión.
             </h2>
             <p className="mt-3 text-xl text-ink-muted">
-              Datos ilustrativos editables: cuánto ingreso mensual recupera Selia al reducir el abandono entre sesiones.
+              Ajusta los supuestos hipotéticos para estimar el ingreso mensual recuperado al reducir churn entre
+              sesiones.
             </p>
 
             <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
@@ -369,10 +427,11 @@ export default function App() {
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6">
             <div>
               <div className="text-lg font-bold text-ink-light">
-                Propuesta experimental por Juan Enriquez Ramos
+                Caso de estudio independiente · Juan Enriquez Ramos
               </div>
               <p className="mt-1 text-base text-ink-light-muted">
-                Bioquímica · Maestría en Biología Computacional (Uniandes) · Datos, QA e IA aplicada a producto.
+                Bioquímica · Biología Computacional (Uniandes) · Datos, QA e IA aplicada a Growth. Sin afiliación
+                comercial.
               </p>
             </div>
             <div className="flex flex-wrap gap-4 text-base font-medium">

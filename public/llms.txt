@@ -1,9 +1,9 @@
-# Selia Beyond
+# Beyond Care — Caso de Estudio Independiente
 
-> Hipótesis interactiva de Growth, Continuidad e IA para Selia (Colombia), diseñada por Juan Enriquez Ramos.
+> Prototipo interactivo de Growth, Continuidad e IA en Salud Mental (Colombia/LatAm), diseñado por Juan Enriquez Ramos.
 
-## 4 Actos Monetizables
-1. **Adquisición agéntica (CAC = $0):** Corrección del fallo real `2/3` de Navegación Agéntica en `selia.co` (`/services/terapia-de-pareja` sin texto discernible) y exposición de acciones claras para agentes.
-2. **Continuidad entre sesiones (Retención / LTV):** Check-in de 1 toque fuera de la app (web/WhatsApp/widget) sin obligar al usuario a cambiar de canal.
-3. **Detección ligera de cambios de rutina (Digital Phenotyping sin diagnóstico):** Comparación de sueño y energía frente a la línea base personal para invitar oportunamente a agendar con un especialista real.
-4. **Calculadora de Impacto Económico (LTV):** Proyección interactiva de ingreso mensual recuperado por sesiones retenidas.
+## Hilo Conductor (4 Actos Monetizables)
+1. **El Problema:** La terapia online pierde usuarios entre la sesión 1 y la sesión 3 porque el acompañamiento vive encerrado dentro de la app.
+2. **Adquisición Agéntica (CAC = $0):** Evidencia pública de PageSpeed (`2/3` en Navegación Agéntica por enlaces de servicio sin texto accesible).
+3. **El Producto (Widget Android + WhatsApp Flow):** Check-in de 1 toque en el canal que el usuario ya usa + detección ligera de cambios de rutina (sin diagnóstico clínico) que dispara un recordatorio oportuno para reagendar.
+4. **Impacto Económico (LTV):** Calculadora interactiva de ingreso mensual y anual recuperado al retener +1 sesión.
