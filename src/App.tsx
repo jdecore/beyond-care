@@ -301,20 +301,28 @@ export default function App() {
 
           <div className="flex flex-col justify-center bg-tile-dark px-8 py-14 text-ink-light sm:px-12">
             <h3 className="text-3xl font-bold text-ink-light">
-              Referentes rentables en EE. UU.
+              Punto de partida en {base.name} (sin experimento)
             </h3>
-            <div className="mt-6 divide-y divide-line-dark text-base text-ink-light-muted">
-              <div className="py-4">
-                <strong className="text-ink-light">Hims &amp; Hers (payback &lt; 7 meses):</strong> rompe el tabú con
-                lenguaje directo y cruza categorías para subir el LTV.
+            <p className="mt-3 text-lg text-ink-light-muted">
+              Con una pauta semanal de <strong className="font-mono-tabular text-ink-light">{fmt(base.defaultSpend)}</strong> y
+              ticket de <strong className="font-mono-tabular text-ink-light">{fmt(base.defaultPrice)}</strong>:
+            </p>
+            <div className="mt-8 grid grid-cols-2 gap-6 border-t border-line-dark pt-6">
+              <div>
+                <div className="text-sm text-ink-light-muted">Agendamientos base</div>
+                <div className="font-mono-tabular mt-1 text-3xl font-bold text-ink-light">{base.defaultBookings}</div>
               </div>
-              <div className="py-4">
-                <strong className="text-ink-light">Spring Health (CAC $0 en B2B):</strong> vende a empresas con ROI
-                medible (menos ausentismo) sin depender solo de pauta cara.
+              <div>
+                <div className="text-sm text-ink-light-muted">Show rate base</div>
+                <div className="font-mono-tabular mt-1 text-3xl font-bold text-ink-light">{base.defaultShowRate}%</div>
               </div>
-              <div className="py-4">
-                <strong className="text-ink-light">Oura (~60% orgánico):</strong> combina validación científica
-                (Stanford) con seguimiento diario de sueño y estrés.
+              <div>
+                <div className="text-sm text-ink-light-muted">Costo base 1ra cita</div>
+                <div className="font-mono-tabular mt-1 text-3xl font-bold text-lavender">{fmt(baseCpa)}</div>
+              </div>
+              <div>
+                <div className="text-sm text-ink-light-muted">LTV base ({base.defaultSessions} citas)</div>
+                <div className="font-mono-tabular mt-1 text-3xl font-bold text-ink-light">{fmt(baseLtv)}</div>
               </div>
             </div>
           </div>
@@ -363,21 +371,81 @@ export default function App() {
           </div>
 
           <div className="flex flex-col justify-center bg-tile-dark px-8 py-14 text-ink-light sm:px-12">
-            <h3 className="text-2xl font-bold text-ink-light">
-              Evidencia real del EXP-01: PageSpeed (2/3)
-            </h3>
-            <img
-              src="/pagespeed-selia.webp"
-              alt="Captura real de PageSpeed Insights mostrando enlace de servicio sin texto legible"
-              width="960"
-              height="620"
-              className="mt-5 w-full border border-line-dark"
-            />
-            <p className="mt-5 text-lg text-ink-light-muted">
-              Ejemplo técnico público analizado: <strong className="text-ink-light">selia.co</strong> (auditoría propia
-              en PageSpeed Insights, dic 2026; sin afiliación comercial). Arreglar este enlace toma 10 minutos y evita
-              perder personas que llegan desde ChatGPT o Gemini.
-            </p>
+            {selectedExp === 'exp01' && (
+              <>
+                <h3 className="text-2xl font-bold text-ink-light">
+                  Evidencia real del EXP-01: PageSpeed (2/3)
+                </h3>
+                <img
+                  src="/pagespeed-selia.webp"
+                  alt="Captura real de PageSpeed Insights mostrando enlace de servicio sin texto legible"
+                  width="960"
+                  height="620"
+                  className="mt-5 w-full border border-line-dark"
+                />
+                <p className="mt-5 text-lg text-ink-light-muted">
+                  Ejemplo técnico público analizado: <strong className="text-ink-light">selia.co</strong> (auditoría
+                  propia en PageSpeed Insights, dic 2026; sin afiliación comercial). Arreglar este enlace toma 10
+                  minutos y evita perder personas que llegan desde ChatGPT o Gemini.
+                </p>
+              </>
+            )}
+
+            {selectedExp === 'exp02' && (
+              <>
+                <h3 className="text-2xl font-bold text-ink-light">
+                  Guion de 30s del EXP-02: “Qué pasa en tu primera sesión”
+                </h3>
+                <div className="mt-6 space-y-4 border-l-4 border-lavender bg-gutter/10 p-6 text-base text-ink-light-muted">
+                  <p>
+                    <strong className="text-ink-light">0–5s (Gancho):</strong> “Si te da pena prender la cámara en tu
+                    primera cita de terapia, mira exactamente qué pasa en esos 50 minutos.”
+                  </p>
+                  <p>
+                    <strong className="text-ink-light">5–20s (Cero misterio):</strong> “No tienes que contar tu vida
+                    entera el primer día. El psicólogo solo te ayuda a ordenar qué te está pesando hoy.”
+                  </p>
+                  <p>
+                    <strong className="text-ink-light">20–30s (Cierre):</strong> “Si no conectas con tu especialista,
+                    puedes cambiar sin costo. Agenda tu primera sesión en {base.name} desde {fmt(base.defaultPrice)}.”
+                  </p>
+                </div>
+              </>
+            )}
+
+            {selectedExp === 'exp03' && (
+              <>
+                <h3 className="text-2xl font-bold text-ink-light">
+                  Mensaje real del EXP-03: Check-in por WhatsApp (48h antes)
+                </h3>
+                <div className="mt-6 rounded-xl bg-whatsapp p-6 text-base text-ink">
+                  <div className="font-mono-tabular text-sm font-semibold text-sage">WhatsApp · 08:15</div>
+                  <p className="mt-3">
+                    Hola 👋 ¿Cómo va tu semana en {base.name} después de tu primera sesión?
+                  </p>
+                  <p className="mt-2 font-medium">Responde con un toque: 1) Bien · 2) Pesada · 3) Agotado</p>
+                  <p className="mt-3 text-sm text-ink-muted">
+                    Si respondes 2 o 3, te enviamos un enlace directo para confirmar o adelantar tu segunda cita con tu
+                    psicólogo.
+                  </p>
+                </div>
+              </>
+            )}
+
+            {selectedExp === 'exp04' && (
+              <>
+                <h3 className="text-2xl font-bold text-ink-light">
+                  Vista previa del EXP-04: Landing localizada para {base.name}
+                </h3>
+                <div className="mt-6 border border-line-dark bg-plum p-6 text-ink-light">
+                  <div className="font-mono-tabular text-sm text-ink-light-muted">
+                    {base.name} · {fmt(base.defaultPrice)} / sesión
+                  </div>
+                  <p className="mt-3 text-2xl font-bold text-ink-light">{base.angle}</p>
+                  <p className="mt-3 text-base text-ink-light-muted">Momento de pauta: {base.moment}</p>
+                </div>
+              </>
+            )}
           </div>
         </section>
 
