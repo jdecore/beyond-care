@@ -237,7 +237,10 @@ export default function App() {
     <div className="min-h-screen bg-gutter text-ink">
       <header className="sticky top-0 z-10 bg-gutter/95 backdrop-blur-sm">
         <div className="mx-auto flex max-w-[1440px] items-center justify-between px-6 py-4">
-          <span className="text-xl font-black tracking-tight text-plum">Beyond Care</span>
+          <div className="flex items-center gap-2.5">
+            <img src="/logo.svg" alt="Beyond Care" width="28" height="28" className="h-7 w-7" />
+            <span className="text-xl font-black tracking-tight text-plum">Beyond Care</span>
+          </div>
           <nav className="flex items-center gap-7 text-base font-medium text-ink-muted">
             <a href="#paso1" className="hover:text-ink">
               Inicio
