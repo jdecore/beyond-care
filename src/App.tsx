@@ -165,9 +165,13 @@ export default function App() {
             <h3 className="mt-3 text-3xl font-bold text-ink-light">
               Enlace pago sin texto accesible para agentes
             </h3>
-            <pre className="font-mono-tabular mt-5 overflow-x-auto border-l-4 border-terracotta bg-gutter/10 p-4 text-sm text-ink-light">
-              {`<a href="/services/terapia-de-pareja" class="link-block w-inline-block">`}
-            </pre>
+            <img
+              src="/pagespeed-selia.webp"
+              alt="Captura real de PageSpeed Insights mostrando Navegación Agéntica 2/3 en selia.co por enlace terapia-de-pareja sin texto discernible"
+              width="960"
+              height="620"
+              className="mt-5 w-full border border-line-dark"
+            />
             <p className="mt-5 text-lg text-ink-light-muted">
               Corregir el árbol de accesibilidad y exponer acciones claras para agentes permite capturar demanda directa
               de ChatGPT y Gemini con <strong className="text-ink-light">CAC = $0</strong>.
