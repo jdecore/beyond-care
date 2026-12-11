@@ -15,7 +15,8 @@ const COUNTRY_DATA: Record<
     defaultBookings: number;
     defaultShowRate: number;
     defaultSessions: number;
-    defaultPriceUsd: number;
+    defaultPrice: number;
+    currency: 'COP' | 'MXN' | 'USD';
   }
 > = {
   colombia: {
@@ -24,11 +25,12 @@ const COUNTRY_DATA: Record<
     source: 'OPS / GMHAN 2026 (>70% brecha de atención en LatAm)',
     angle: '“No tienes que tocar fondo para hablar con alguien que sí te entienda. Precios claros desde el inicio.”',
     moment: 'Domingo en la noche o quincena.',
-    defaultSpend: 450,
+    defaultSpend: 1800000,
     defaultBookings: 24,
     defaultShowRate: 68,
     defaultSessions: 3.5,
-    defaultPriceUsd: 28,
+    defaultPrice: 110000,
+    currency: 'COP',
   },
   mexico: {
     name: 'México',
@@ -36,11 +38,12 @@ const COUNTRY_DATA: Record<
     source: 'AXA / Ipsos Mind Health Report 2026',
     angle: '“No es pereza, es agotamiento acumulado. Así funciona tu primera sesión de 50 minutos.”',
     moment: 'Lunes en la mañana y cierre de mes laboral.',
-    defaultSpend: 600,
+    defaultSpend: 11000,
     defaultBookings: 25,
     defaultShowRate: 70,
     defaultSessions: 4.0,
-    defaultPriceUsd: 38,
+    defaultPrice: 700,
+    currency: 'MXN',
   },
   us_latinos: {
     name: 'Latinos en EE. UU.',
@@ -52,7 +55,8 @@ const COUNTRY_DATA: Record<
     defaultBookings: 22,
     defaultShowRate: 72,
     defaultSessions: 4.5,
-    defaultPriceUsd: 65,
+    defaultPrice: 65,
+    currency: 'USD',
   },
 };
 
@@ -123,17 +127,18 @@ export default function App() {
   const exp = KAIZEN_EXPERIMENTS[selectedExp];
 
   const baseAttended = Math.max(1, Math.round(base.defaultBookings * (base.defaultShowRate / 100)));
-  const baseCpa = Number((base.defaultSpend / baseAttended).toFixed(1));
-  const baseLtv = Number((base.defaultSessions * base.defaultPriceUsd).toFixed(1));
+  const baseCpa = Math.round(base.defaultSpend / baseAttended);
+  const baseLtv = Math.round(base.defaultSessions * base.defaultPrice);
 
   const expBookings = base.defaultBookings + exp.bookingsBoost;
   const expShowRate = Math.min(95, base.defaultShowRate + exp.showRateDelta);
   const expSessions = Number((base.defaultSessions + exp.sessionsDelta).toFixed(1));
   const expAttended = Math.max(1, Math.round(expBookings * (expShowRate / 100)));
-  const expCpa = Number((base.defaultSpend / expAttended).toFixed(1));
-  const expLtv = Number((expSessions * base.defaultPriceUsd).toFixed(1));
+  const expCpa = Math.round(base.defaultSpend / expAttended);
+  const expLtv = Math.round(expSessions * base.defaultPrice);
   const expLtvCac = expCpa > 0 ? Number((expLtv / expCpa).toFixed(2)) : 0;
-  const expPayback = Number((expCpa / base.defaultPriceUsd).toFixed(1));
+  const expPayback = Number((expCpa / base.defaultPrice).toFixed(1));
+  const fmt = (n: number) => `$${n.toLocaleString('es-CO')} ${base.currency}`;
 
   const agentMarkdown = useMemo(
     () =>
@@ -146,8 +151,8 @@ export default function App() {
         `# Hilo de Experimento Activo: ${base.name} + ${exp.code}`,
         `- Dolor real (${base.source}): ${base.pain}`,
         `- Experimento seleccionado: ${exp.name} (ICE ${exp.ice})`,
-        `- Costo por 1ra sesión asistida: $${baseCpa} USD -> $${expCpa} USD`,
-        `- LTV por paciente: $${baseLtv} USD -> $${expLtv} USD (LTV/CAC ${expLtvCac}x · Payback ${expPayback} sesiones)`,
+        `- Costo por 1ra sesión asistida: ${fmt(baseCpa)} -> ${fmt(expCpa)}`,
+        `- LTV por paciente: ${fmt(baseLtv)} -> ${fmt(expLtv)} (LTV/CAC ${expLtvCac}x · Payback ${expPayback} sesiones)`,
       ].join('\n'),
     [base, exp, baseCpa, expCpa, baseLtv, expLtv, expLtvCac, expPayback]
   );
@@ -254,7 +259,8 @@ export default function App() {
                       : 'border border-line-light bg-gutter text-ink hover:border-ink'
                   }`}
                 >
-                  {COUNTRY_DATA[id].name} (${COUNTRY_DATA[id].defaultPriceUsd}/sesión)
+                  {COUNTRY_DATA[id].name} (${COUNTRY_DATA[id].defaultPrice.toLocaleString('es-CO')}{' '}
+                  {COUNTRY_DATA[id].currency})
                 </button>
               ))}
             </div>
@@ -358,20 +364,20 @@ export default function App() {
               3. Resultado en {base.name} aplicando {exp.code}.
             </h2>
             <p className="mt-3 text-xl text-ink-muted">
-              Presupuesto semanal de prueba: <strong className="font-mono-tabular text-ink">${base.defaultSpend} USD</strong> ·
-              Ticket: <strong className="font-mono-tabular text-ink">${base.defaultPriceUsd} USD/sesión</strong>.
+              Presupuesto semanal de prueba: <strong className="font-mono-tabular text-ink">{fmt(base.defaultSpend)}</strong> ·
+              Ticket: <strong className="font-mono-tabular text-ink">{fmt(base.defaultPrice)}/sesión</strong>.
             </p>
 
             <div className="mt-10 grid grid-cols-1 gap-6 border-t border-line-light pt-8 sm:grid-cols-2 lg:grid-cols-4">
               <div>
                 <div className="text-base text-ink-muted">Costo por 1ra sesión asistida</div>
-                <div className="font-mono-tabular mt-1 text-lg text-ink-muted line-through">${baseCpa} USD</div>
-                <div className="font-mono-tabular text-4xl font-bold text-ink">${expCpa} USD</div>
+                <div className="font-mono-tabular mt-1 text-lg text-ink-muted line-through">{fmt(baseCpa)}</div>
+                <div className="font-mono-tabular text-3xl font-bold text-ink">{fmt(expCpa)}</div>
               </div>
               <div>
                 <div className="text-base text-ink-muted">LTV por paciente</div>
-                <div className="font-mono-tabular mt-1 text-lg text-ink-muted line-through">${baseLtv} USD</div>
-                <div className="font-mono-tabular text-4xl font-bold text-plum">${expLtv} USD</div>
+                <div className="font-mono-tabular mt-1 text-lg text-ink-muted line-through">{fmt(baseLtv)}</div>
+                <div className="font-mono-tabular text-3xl font-bold text-plum">{fmt(expLtv)}</div>
               </div>
               <div>
                 <div className="text-base text-ink-muted">Ratio LTV / CAC</div>
