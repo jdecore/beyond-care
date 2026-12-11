@@ -1,20 +1,22 @@
-/* hallmark: selia-beyond-warm-editorial */
+/* hallmark: selia-brand-palette */
 @import "tailwindcss";
 
 @theme {
   --color-gutter: #ffffff;
-  --color-tile-light: #faf6f0;
-  --color-tile-dark: #1d1421;
-  --color-plum: #4a1d4e;
-  --color-plum-hover: #38143b;
-  --color-sage: #2f5d50;
-  --color-terracotta: #c2593f;
-  --color-ink: #1e1821;
-  --color-ink-muted: #524857;
-  --color-ink-light: #faf6f0;
-  --color-ink-light-muted: #cbbdd1;
-  --color-line-light: #e2d9cd;
-  --color-line-dark: #35273b;
+  --color-tile-light: #fbf9f6;
+  --color-tile-lavender: #f3f0ff;
+  --color-tile-dark: #2e1635;
+  --color-plum: #3e1f47;
+  --color-plum-hover: #2e1635;
+  --color-lavender: #7c69ef;
+  --color-lavender-hover: #6550e8;
+  --color-sage: #2a5c4d;
+  --color-ink: #1f1624;
+  --color-ink-muted: #524659;
+  --color-ink-light: #fbf9f6;
+  --color-ink-light-muted: #d8cceb;
+  --color-line-light: #e5dfeb;
+  --color-line-dark: #4a2b54;
   --color-whatsapp: #ece5dd;
   --font-display: 'Helvetica Neue', 'Arial Black', 'Segoe UI', system-ui, sans-serif;
   --font-sans: 'Helvetica Neue', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;

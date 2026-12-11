@@ -86,7 +86,7 @@ export default function App() {
                 setCopiedAgent(true);
                 setTimeout(() => setCopiedAgent(false), 2000);
               }}
-              className="rounded-full bg-terracotta px-5 py-2 text-base font-semibold text-gutter"
+              className="rounded-full bg-lavender px-5 py-2 text-base font-semibold text-gutter hover:bg-lavender-hover"
             >
               {copiedAgent ? 'Copiado' : 'Copiar Markdown'}
             </button>
@@ -122,27 +122,29 @@ export default function App() {
           <span className="text-xl font-black tracking-tight text-plum">Beyond Care</span>
           <nav className="flex items-center gap-7 text-base font-medium text-ink-muted">
             <a href="#hallazgo" className="hover:text-ink">
-              1. Adquisición
+              Growth &amp; IA
+            </a>
+            <a href="#marca" className="hover:text-ink">
+              Marca &amp; Contenido
             </a>
             <a href="#continuidad" className="hover:text-ink">
-              2. Producto
+              Consumidor
             </a>
             <a href="#ltv" className="hover:text-ink">
-              3. Impacto LTV
+              Rentabilidad
             </a>
           </nav>
         </div>
       </header>
 
       <main className="space-y-3 px-3 pb-3">
-        {/* ACTO 1: HERO PITCH */}
-        <section className="bg-plum px-6 py-24 text-center sm:py-32">
+        {/* ACTO 1: HERO PITCH EN MORADO PROFUNDO SELIA */}
+        <section className="bg-tile-dark px-6 py-24 text-center sm:py-32">
           <h1 className="font-heavy-native mx-auto max-w-4xl text-5xl text-ink-light sm:text-7xl">
-            La terapia no termina al cerrar la videollamada.
+            Marketing de salud mental que no parece publicidad.
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-xl text-ink-light/90 sm:text-2xl">
-            Caso de estudio de Growth, continuidad e IA: cómo adquirir usuarios sin pauta y retener sesiones fuera de
-            la app.
+          <p className="mx-auto mt-6 max-w-2xl text-xl text-ink-light-muted sm:text-2xl">
+            Growth, creatividad, marca, data e IA aplicados a adquirir sin pauta y retener sesiones de forma rentable.
           </p>
         </section>
 
@@ -175,6 +177,42 @@ export default function App() {
               Corregir accesibilidad semántica + exponer acciones directas convierte tráfico orgánico de agentes en
               reservas reales.
             </p>
+          </div>
+        </section>
+
+        {/* CREATIVIDAD, MARCA Y CONTENIDO */}
+        <section id="marca" className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+          <div className="bg-tile-lavender px-8 py-14 sm:px-12">
+            <h2 className="font-heavy-native text-4xl text-ink sm:text-5xl">
+              Marca con identidad colombiana, cero clínica fría.
+            </h2>
+            <p className="mt-5 text-xl leading-relaxed text-ink-muted">
+              Para romper el estigma en LatAm sin sonar a clínica tradicional: un{' '}
+              <strong className="font-semibold text-ink">personaje de marca propio (el chigüiro tranquilo)</strong> que
+              acompaña contenido orgánico, micro-hábitos y campañas virales — nunca como psicólogo artificial, sino
+              como puente emocional hacia especialistas reales.
+            </p>
+          </div>
+
+          <div className="bg-tile-light px-8 py-14 sm:px-12">
+            <h3 className="text-3xl font-bold tracking-tight text-ink">
+              3 experimentos de contenido medibles
+            </h3>
+            <div className="mt-6 divide-y divide-line-light text-base">
+              <div className="py-4">
+                <strong className="text-ink">1. AEO + Captura en ChatGPT/Gemini:</strong> corregir enlaces de
+                servicios pagos y medir sesiones agendadas con origen agéntico (meta: CAC = $0).
+              </div>
+              <div className="py-4">
+                <strong className="text-ink">2. Contenido orgánico anti-estigma:</strong> cápsulas cortas de ciencia
+                del estrés y sueño traducidas a lenguaje cotidiano (meta: tasa de compartidos y tráfico a tests
+                gratuitos).
+              </div>
+              <div className="py-4">
+                <strong className="text-ink">3. Retención entre sesiones:</strong> check-in de 1 toque por WhatsApp o
+                widget que reactiva usuarios antes del abandono en sesión 2–3 (meta: +1 sesión promedio en LTV).
+              </div>
+            </div>
           </div>
         </section>
 
@@ -298,7 +336,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setSavedCheckin(true)}
-                  className="w-full rounded-full bg-plum px-5 py-2.5 text-base font-semibold text-gutter hover:bg-plum-hover"
+                  className="w-full rounded-full bg-lavender px-5 py-2.5 text-base font-semibold text-gutter hover:bg-lavender-hover"
                 >
                   {savedCheckin ? 'Check-in enviado al motor de continuidad' : 'Guardar en 1 toque'}
                 </button>
@@ -405,7 +443,7 @@ export default function App() {
               </div>
               <div>
                 <div className="text-base text-ink-muted">Impacto anualizado (LTV)</div>
-                <div className="font-mono-tabular mt-1 text-4xl font-bold text-terracotta">
+                <div className="font-mono-tabular mt-1 text-4xl font-bold text-lavender">
                   ${annualRevenueUsd.toLocaleString('es-CO')} USD
                 </div>
               </div>
@@ -438,7 +476,7 @@ export default function App() {
                 href="https://github.com/jdecore"
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-full bg-terracotta px-5 py-2 text-gutter"
+                className="rounded-full bg-lavender px-5 py-2 text-gutter hover:bg-lavender-hover"
               >
                 GitHub
               </a>
