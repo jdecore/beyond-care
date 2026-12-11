@@ -213,7 +213,7 @@ export default function App() {
             {agentMarkdown}
           </pre>
         </div>
-        <div className="fixed left-5 bottom-5 z-50 flex rounded-full border border-line-dark bg-tile-dark p-1 shadow-lg">
+        <div className="fixed right-5 bottom-5 z-50 flex rounded-full border border-line-dark bg-tile-dark p-1 shadow-lg">
           <button
             type="button"
             onClick={() => setViewMode('human')}
@@ -541,7 +541,7 @@ export default function App() {
         </section>
 
         {/* FOOTER */}
-        <footer className="bg-tile-dark px-8 py-10 text-ink-light sm:px-12">
+        <footer className="bg-tile-dark px-8 pt-10 pb-24 text-ink-light sm:px-12 sm:pb-20">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6">
             <div>
               <div className="text-lg font-bold text-ink-light">
@@ -573,7 +573,7 @@ export default function App() {
         </footer>
       </main>
 
-      <div className="fixed left-5 bottom-5 z-50 flex rounded-full border border-line-light bg-gutter p-1 shadow-md">
+      <div className="fixed right-5 bottom-5 z-50 flex rounded-full border border-line-light bg-gutter p-1 shadow-md">
         <button
           type="button"
           onClick={() => setViewMode('human')}
